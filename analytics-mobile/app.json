@@ -1,0 +1,14 @@
+{
+  "expo": {
+    "name": "Real-Time Analytics Mobile",
+    "slug": "analytics-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "platforms": ["ios", "android"],
+    "ios": {
+      "infoPlist": {
+        "NSFaceIDUsageDescription": "Authenticate with Face ID to unlock executive analytics dashboards."
+      }
+    }
+  }
+}

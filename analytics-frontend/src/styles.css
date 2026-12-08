@@ -1,0 +1,113 @@
+:root {
+  font-family: Inter, system-ui, -apple-system, sans-serif;
+}
+
+.dashboard-shell {
+  min-height: 100vh;
+  padding: 24px;
+  background: #0f172a;
+  color: #f8fafc;
+}
+
+.dashboard-shell.theme-light {
+  background: #f8fafc;
+  color: #0f172a;
+}
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.search-form {
+  display: flex;
+  gap: 6px;
+}
+
+.search-form input,
+button {
+  padding: 8px 12px;
+  border-radius: 8px;
+  border: 1px solid #334155;
+  background: #1e293b;
+  color: #f8fafc;
+  cursor: pointer;
+}
+
+.badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #0369a1;
+  font-size: 12px;
+}
+
+.kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.kpi-card,
+.card {
+  background: #1e293b;
+  border: 1px solid #334155;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.theme-light .kpi-card,
+.theme-light .card {
+  background: #ffffff;
+  border-color: #cbd5e1;
+}
+
+.kpi-card span {
+  display: block;
+  font-size: 13px;
+  opacity: 0.8;
+}
+
+.kpi-card strong {
+  font-size: 26px;
+}
+
+.charts-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.card.wide {
+  grid-column: span 2;
+}
+
+.heatmap-grid {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 3px;
+}
+
+.heatmap-cell {
+  height: 16px;
+  border-radius: 3px;
+  background: #38bdf8;
+}
+
+.gauge-svg {
+  width: 220px;
+  display: block;
+  margin: 0 auto;
+}

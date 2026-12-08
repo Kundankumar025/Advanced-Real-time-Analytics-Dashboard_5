@@ -1,0 +1,70 @@
+{
+  "index_patterns": ["metrics-*"],
+  "template": {
+    "settings": {
+      "number_of_shards": 3,
+      "number_of_replicas": 1,
+      "analysis": {
+        "tokenizer": {
+          "autocomplete_tokenizer": {
+            "type": "edge_ngram",
+            "min_gram": 2,
+            "max_gram": 15,
+            "token_chars": ["letter", "digit"]
+          }
+        },
+        "filter": {
+          "metric_synonyms": {
+            "type": "synonym",
+            "synonyms": [
+              "cpu, processor, compute",
+              "latency, response_time, delay",
+              "revenue, sales, income",
+              "error, failure, fault, exception",
+              "user, customer, visitor"
+            ]
+          }
+        },
+        "analyzer": {
+          "metric_autocomplete": {
+            "type": "custom",
+            "tokenizer": "autocomplete_tokenizer",
+            "filter": ["lowercase"]
+          },
+          "metric_synonym_analyzer": {
+            "type": "custom",
+            "tokenizer": "standard",
+            "filter": ["lowercase", "metric_synonyms"]
+          }
+        }
+      }
+    },
+    "mappings": {
+      "properties": {
+        "id": { "type": "keyword" },
+        "name": {
+          "type": "text",
+          "analyzer": "metric_synonym_analyzer",
+          "fields": {
+            "keyword": { "type": "keyword" },
+            "autocomplete": {
+              "type": "text",
+              "analyzer": "metric_autocomplete",
+              "search_analyzer": "standard"
+            }
+          }
+        },
+        "description": {
+          "type": "text",
+          "analyzer": "metric_synonym_analyzer"
+        },
+        "source": { "type": "keyword" },
+        "region": { "type": "keyword" },
+        "tags": { "type": "keyword" },
+        "value": { "type": "double" },
+        "location": { "type": "geo_point" },
+        "timestamp": { "type": "date" }
+      }
+    }
+  }
+}

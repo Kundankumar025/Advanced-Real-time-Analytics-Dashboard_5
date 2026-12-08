@@ -1,0 +1,56 @@
+server:
+  port: ${SERVER_PORT:8080}
+  compression:
+    enabled: true
+    mime-types: application/json,text/event-stream,text/plain
+
+spring:
+  application:
+    name: analytics-backend
+  data:
+    mongodb:
+      uri: ${MONGODB_URI:mongodb://localhost:27017/analytics}
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+  r2dbc:
+    url: ${R2DBC_URL:r2dbc:postgresql://localhost:5432/analytics}
+    username: ${POSTGRES_USER:analytics}
+    password: ${POSTGRES_PASSWORD:analytics_secret}
+  elasticsearch:
+    uris: ${ELASTICSEARCH_URI:http://localhost:9200}
+  kafka:
+    bootstrap-servers: ${KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: ${JWT_JWK_URI:http://localhost:8081/.well-known/jwks.json}
+
+analytics:
+  external-api-url: ${EXTERNAL_API_URL:http://localhost:5002}
+  ml-function-url: ${ML_FUNCTION_URL:http://localhost:5001/predict}
+  alerting-url: ${ALERTING_URL:http://localhost:4002/evaluate}
+  security:
+    permit-demo-mode: ${PERMIT_DEMO_MODE:true}
+
+resilience4j:
+  circuitbreaker:
+    instances:
+      externalMetrics:
+        slidingWindowSize: 10
+        failureRateThreshold: 50
+        waitDurationInOpenState: 15s
+      mlPredictor:
+        slidingWindowSize: 10
+        failureRateThreshold: 50
+        waitDurationInOpenState: 10s
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+  metrics:
+    tags:
+      application: analytics-backend

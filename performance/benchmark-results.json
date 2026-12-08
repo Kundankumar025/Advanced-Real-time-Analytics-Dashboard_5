@@ -1,0 +1,17 @@
+{
+  "executedAt": "2026-12-07T12:42:09.410Z",
+  "nodeVersion": "v24.4.1",
+  "totalRequests": 1000,
+  "concurrency": 50,
+  "successCount": 1000,
+  "errorCount": 0,
+  "throughputRps": 6220.7,
+  "latencyMs": {
+    "p50": 6.77,
+    "p95": 12.13,
+    "p99": 31.64,
+    "max": 32.67
+  },
+  "sseEndpointOk": true,
+  "sseLatencyMs": 0.42
+}

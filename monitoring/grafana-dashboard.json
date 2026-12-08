@@ -1,0 +1,32 @@
+{
+  "title": "Advanced Real-Time Analytics Platform",
+  "schemaVersion": 39,
+  "version": 1,
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "WebFlux Request Throughput (RPS)",
+      "targets": [
+        { "expr": "sum(rate(http_server_requests_seconds_count[1m]))" }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "P95 Latency (seconds)",
+      "targets": [
+        { "expr": "histogram_quantile(0.95, sum(rate(http_server_requests_seconds_bucket[1m])) by (le))" }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "stat",
+      "title": "JVM Heap Used (MB)",
+      "targets": [
+        { "expr": "sum(jvm_memory_used_bytes{area=\"heap\"}) / 1048576" }
+      ]
+    }
+  ]
+}

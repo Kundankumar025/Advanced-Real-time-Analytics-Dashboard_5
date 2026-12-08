@@ -1,0 +1,9 @@
+{
+  "name": "analytics-search-service",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Elasticsearch index mappings, query DSL builders, and local faceted search fallback",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "name": "analytics-alerting-service",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "Threshold, pattern, and predictive alerting with deduplication, silencing, and escalation",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs"
+  }
+}
