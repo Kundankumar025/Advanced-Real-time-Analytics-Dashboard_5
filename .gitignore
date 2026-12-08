@@ -18,3 +18,19 @@ build/
 # OS files
 .DS_Store
 Thumbs.db
+
+# Build files
+**/target/
+**/dist/
+**/build/
+
+# Python cache
+**/__pycache__/
+*.py[cod]
+
+# Expo
+**/.expo/
+
+# Environment files
+.env
+.env.*
